@@ -14,6 +14,8 @@ public partial class ConcessionariaContext : DbContext
 
     public virtual DbSet<Marca> Marca { get; set; }
 
+    public virtual DbSet<Usuario> Usuario { get; set; }
+
     public virtual DbSet<Veiculo> Veiculo { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -29,6 +31,27 @@ public partial class ConcessionariaContext : DbContext
                 .IsUnicode(false);
             entity.Property(e => e.PaisOrigem)
                 .HasMaxLength(50)
+                .IsUnicode(false);
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF97DAD0AE06");
+
+            entity.HasIndex(e => e.Email, "UQ__Usuario__A9D1053449ABEA75").IsUnique();
+
+            entity.Property(e => e.IdUsuario).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.Email)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Nome)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Perfil)
+                .HasMaxLength(20)
+                .IsUnicode(false);
+            entity.Property(e => e.Senha)
+                .HasMaxLength(100)
                 .IsUnicode(false);
         });
 

@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:5036/api/curso
+method: GET
+order: 2000

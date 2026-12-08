@@ -1,4 +1,5 @@
 ﻿using Carro.Interface;
+using Carro.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -23,5 +24,16 @@ namespace Carro.Controllers
         {
             return Ok(_concessionariaRepository.ListarTodos());
         }
+
+        //post
+        [HttpPost]
+        public IActionResult Cadastrar(Marca marca)
+
+        {
+           _concessionariaRepository.Cadastrar(marca);
+            
+            return Created();
+        }
+
     }
 }
